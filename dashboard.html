@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Gestion de Bibliothèque</title>
+  <link rel="stylesheet" href="dashboard.css">
+   
+</head>
+<body>
+  div class="navbar">
+  <div class="navbar-brand">
+    <span class="navbar-icon">📚</span>
+    <span>Gestion de Bibliothèque</span>
+  </div>
+</div>
+
+<!-- Conteneur principal -->
+<div class="main-container">
+  <div class="login-card">
+    <div class="login-header">
+      <h2>Bienvenue</h2>
+      <p>Connectez-vous pour accéder à votre compte</p>
+    </div>
+    
+    <div id="error-message" class="error-message">
+      <strong>⚠️ Erreur:</strong> Identifiants incorrects
+    </div>
+    
+    <form id="login-form">
+      <div class="form-group">
+        <label for="username">Nom d'utilisateur</label>
+        <div class="input-wrapper">
+          <span class="input-icon">👤</span>
+          <input type="text" id="username" placeholder="Entrez votre nom d'utilisateur" required autocomplete="username">
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="password" placeholder="Entrez votre mot de passe" required autocomplete="current-password">
+        </div>
+      </div>
+      
+      <button type="submit" class="btn-login">
+        <span id="btn-text">Se connecter</span>
+        <span class="loader" id="loader"></span>
+      </button>
+    </form>
+    
+    <div class="login-footer">
+      <a href="#" onclick="alert('Cette fonctionnalité sera bientôt disponible'); return false;">Mot de passe oublié ?</a>
+    </div>
+  </div>
+</div>
+<script>
+  const loginForm = document.getElementById("login-form");
+  const errorMessage = document.getElementById("error-message");
+  const loader = document.getElementById("loader");
+  const btnText = document.getElementById("btn-text");
+  
+  loginForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+    
+    // Masquer le message d'erreur
+    errorMessage.classList.remove("show");
+    
+    // Afficher le loader
+    loader.style.display = "inline-block";
+    btnText.textContent = "Connexion...";
+    
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+    
+    // Simulation d'un délai de connexion
+    setTimeout(() => {
+      loader.style.display = "none";
+      btnText.textContent = "Se connecter";
+      
+      if (username === "admin" && password === "1234") {
+        // Succès - animation de transition
+        document.querySelector(".login-card").style.animation = "slideUp 0.4s ease-out reverse";
+        setTimeout(() => {
+          alert("✅ Connexion réussie ! Redirection vers le tableau de bord...");
+          // window.location.href = "dashboard.html";
+        }, 400);
+      } else {
+        // Échec - afficher l'erreur
+        errorMessage.classList.add("show");
+        document.getElementById("password").value = "";
+        document.getElementById("password").focus();
+      }
+    }, 800);
+  });
+  
+  // Masquer le message d'erreur lors de la saisie
+  document.getElementById("username").addEventListener("input", () => {
+    errorMessage.classList.remove("show");
+  });
+  
+  document.getElementById("password").addEventListener("input", () => {
+    errorMessage.classList.remove("show");
+  });
+</script>
+  
+
+</body>
+</html>
