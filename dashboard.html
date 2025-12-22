@@ -4,106 +4,234 @@
   <meta charset="UTF-8">
   <title>Dashboard - Gestion de Bibliothèque</title>
   <link rel="stylesheet" href="dashboard.css">
-   
 </head>
 <body>
-  div class="navbar">
-  <div class="navbar-brand">
-    <span class="navbar-icon">📚</span>
-    <span>Gestion de Bibliothèque</span>
-  </div>
-</div>
-
-<!-- Conteneur principal -->
-<div class="main-container">
-  <div class="login-card">
-    <div class="login-header">
-      <h2>Bienvenue</h2>
-      <p>Connectez-vous pour accéder à votre compte</p>
-    </div>
-    
-    <div id="error-message" class="error-message">
-      <strong>⚠️ Erreur:</strong> Identifiants incorrects
-    </div>
-    
-    <form id="login-form">
-      <div class="form-group">
-        <label for="username">Nom d'utilisateur</label>
-        <div class="input-wrapper">
-          <span class="input-icon">👤</span>
-          <input type="text" id="username" placeholder="Entrez votre nom d'utilisateur" required autocomplete="username">
-        </div>
-      </div>
-      
-      <div class="form-group">
-        <label for="password">Mot de passe</label>
-        <div class="input-wrapper">
-          <span class="input-icon">🔒</span>
-          <input type="password" id="password" placeholder="Entrez votre mot de passe" required autocomplete="current-password">
-        </div>
-      </div>
-      
-      <button type="submit" class="btn-login">
-        <span id="btn-text">Se connecter</span>
-        <span class="loader" id="loader"></span>
-      </button>
-    </form>
-    
-    <div class="login-footer">
-      <a href="#" onclick="alert('Cette fonctionnalité sera bientôt disponible'); return false;">Mot de passe oublié ?</a>
+  <div class="navbar">
+    <div class="logo">📚 Gestion Bibliothèque</div>
+    <div class="menu">
+      <a href="#" onclick="afficherPage('accueil')">Accueil</a>
+      <a href="#" onclick="afficherPage('livres')">Livres</a>
+      <a href="#" onclick="afficherPage('auteurs')">Auteurs</a>
+      <a href="#" onclick="afficherPage('adherents')">Adhérents</a>
+      <a href="#" onclick="afficherPage('emprunts')">Emprunts</a>
+      <a href="index.html">Déconnexion</a>
     </div>
   </div>
-</div>
-<script>
-  const loginForm = document.getElementById("login-form");
-  const errorMessage = document.getElementById("error-message");
-  const loader = document.getElementById("loader");
-  const btnText = document.getElementById("btn-text");
-  
-  loginForm.addEventListener("submit", function(e) {
-    e.preventDefault();
-    
-    // Masquer le message d'erreur
-    errorMessage.classList.remove("show");
-    
-    // Afficher le loader
-    loader.style.display = "inline-block";
-    btnText.textContent = "Connexion...";
-    
-    const username = document.getElementById("username").value.trim();
-    const password = document.getElementById("password").value;
-    
-    // Simulation d'un délai de connexion
-    setTimeout(() => {
-      loader.style.display = "none";
-      btnText.textContent = "Se connecter";
-      
-      if (username === "admin" && password === "1234") {
-        // Succès - animation de transition
-        document.querySelector(".login-card").style.animation = "slideUp 0.4s ease-out reverse";
-        setTimeout(() => {
-          alert("✅ Connexion réussie ! Redirection vers le tableau de bord...");
-          // window.location.href = "dashboard.html";
-        }, 400);
-      } else {
-        // Échec - afficher l'erreur
-        errorMessage.classList.add("show");
-        document.getElementById("password").value = "";
-        document.getElementById("password").focus();
-      }
-    }, 800);
-  });
-  
-  // Masquer le message d'erreur lors de la saisie
-  document.getElementById("username").addEventListener("input", () => {
-    errorMessage.classList.remove("show");
-  });
-  
-  document.getElementById("password").addEventListener("input", () => {
-    errorMessage.classList.remove("show");
-  });
-</script>
-  
 
+  <!-- Contenu principal -->
+  <div class="content">
+    
+    <!-- PAGE ACCUEIL -->
+    <div id="accueil" class="page active">
+      <h1>📊 Tableau de Bord</h1>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📘</div>
+          <div class="stat-number" id="total-livres">0</div>
+          <div class="stat-label">Livres</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">✍️</div>
+          <div class="stat-number" id="total-auteurs">0</div>
+          <div class="stat-label">Auteurs</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">👤</div>
+          <div class="stat-number" id="total-adherents">0</div>
+          <div class="stat-label">Adhérents</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">📄</div>
+          <div class="stat-number" id="total-emprunts">0</div>
+          <div class="stat-label">Emprunts en cours</div>
+        </div>
+      </div>
+
+    <!-- PAGE LIVRES -->
+    <div id="livres" class="page">
+      <h1>📘 Liste des Livres</h1>
+      <section>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Titre</th>
+              <th>Auteur</th>
+              <th>Année</th>
+            </tr>
+          </thead>
+          <tbody id="table-livres"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- PAGE AUTEURS -->
+    <div id="auteurs" class="page">
+      <h1>✍️ Liste des Auteurs</h1>
+      <section>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nom</th>
+              <th>Prénom</th>
+              <th>Nombre de livres</th>
+            </tr>
+          </thead>
+          <tbody id="table-auteurs"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- PAGE ADHERENTS -->
+    <div id="adherents" class="page">
+      <h1>👤 Liste des Adhérents</h1>
+      <section>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nom</th>
+              <th>Email</th>
+              <th>Téléphone</th>
+            </tr>
+          </thead>
+          <tbody id="table-adherents"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- PAGE EMPRUNTS -->
+    <div id="emprunts" class="page">
+      <h1>📄 Liste des Emprunts</h1>
+      <section>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Livre</th>
+              <th>Adhérent</th>
+              <th>Date d'emprunt</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody id="table-emprunts"></tbody>
+        </table>
+      </section>
+    </div>
+
+  </div>
+  <script>
+    
+    const livres = [
+      { id: 1, titre: "Le Petit Prince", auteur: "Antoine de Saint-Exupéry", annee: 1943 },
+      { id: 2, titre: "1984", auteur: "George Orwell", annee: 1949 },
+      { id: 3, titre: "L'Étranger", auteur: "Albert Camus", annee: 1942 },
+      { id: 4, titre: "Les Misérables", auteur: "Victor Hugo", annee: 1862 },
+      { id: 5, titre: "Le Comte de Monte-Cristo", auteur: "Alexandre Dumas", annee: 1844 }
+    ];
+
+    const auteurs = [
+      { id: 1, nom: "Saint-Exupéry", prenom: "Antoine de", nbLivres: 3 },
+      { id: 2, nom: "Orwell", prenom: "George", nbLivres: 5 },
+      { id: 3, nom: "Camus", prenom: "Albert", nbLivres: 4 },
+      { id: 4, nom: "Hugo", prenom: "Victor", nbLivres: 8 },
+      { id: 5, nom: "Dumas", prenom: "Alexandre", nbLivres: 6 }
+    ];
+
+    const adherents = [
+      { id: 1, nom: "Alami Hassan", email: "hassan@email.com", telephone: "0612345678" },
+      { id: 2, nom: "Benali Fatima", email: "fatima@email.com", telephone: "0623456789" },
+      { id: 3, nom: "Cherkaoui Said", email: "said@email.com", telephone: "0634567890" },
+      { id: 4, nom: "Idrissi Amina", email: "amina@email.com", telephone: "0645678901" }
+    ];
+
+    const emprunts = [
+      { id: 1, livre: "Le Petit Prince", adherent: "Alami Hassan", date: "2024-12-01", statut: "En cours" },
+      { id: 2, livre: "1984", adherent: "Benali Fatima", date: "2024-12-05", statut: "En cours" },
+      { id: 3, livre: "L'Étranger", adherent: "Cherkaoui Said", date: "2024-12-10", statut: "En cours" }
+    ];
+
+    // Fonction pour changer de page
+    function afficherPage(pageId) {
+      // Cacher toutes les pages
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(page => page.classList.remove('active'));
+      
+      // Afficher la page demandée
+      document.getElementById(pageId).classList.add('active');
+    }
+
+    // Fonction pour mettre à jour les statistiques
+    function mettreAJourStats() {
+      document.getElementById('total-livres').textContent = livres.length;
+      document.getElementById('total-auteurs').textContent = auteurs.length;
+      document.getElementById('total-adherents').textContent = adherents.length;
+      document.getElementById('total-emprunts').textContent = emprunts.length;
+    }
+
+    // Fonction pour remplir les tableaux
+    function remplirTableaux() {
+      // Tableau Livres
+      const tableLivres = document.getElementById('table-livres');
+      livres.forEach(livre => {
+        tableLivres.innerHTML += `
+          <tr>
+            <td>${livre.id}</td>
+            <td>${livre.titre}</td>
+            <td>${livre.auteur}</td>
+            <td>${livre.annee}</td>
+          </tr>
+        `});
+      };
+
+      // Tableau Auteurs
+      const tableAuteurs = document.getElementById('table-auteurs');
+      auteurs.forEach(auteur => {
+        tableAuteurs.innerHTML += `
+          <tr>
+            <td>${auteur.id}</td>
+            <td>${auteur.nom}</td>
+            <td>${auteur.prenom}</td>
+            <td>${auteur.nbLivres}</td>
+          </tr>
+        `;
+      });
+
+      // Tableau Adhérents
+      const tableAdherents = document.getElementById('table-adherents');
+      adherents.forEach(adherent => {
+        tableAdherents.innerHTML += `
+          <tr>
+            <td>${adherent.id}</td>
+            <td>${adherent.nom}</td>
+            <td>${adherent.email}</td>
+            <td>${adherent.telephone}</td>
+          </tr>
+        `;
+      });
+
+      // Tableau Emprunts
+      const tableEmprunts = document.getElementById('table-emprunts');
+      emprunts.forEach(emprunt => {
+        tableEmprunts.innerHTML += `
+          <tr>
+            <td>${emprunt.id}</td>
+            <td>${emprunt.livre}</td>
+            <td>${emprunt.adherent}</td>
+            <td>${emprunt.date}</td>
+            <td>${emprunt.statut}</td>
+          </tr>
+        `;
+      });window.onload = function() {
+      mettreAJourStats();
+      remplirTableaux();
+    };
+    
+  </script> 
 </body>
 </html>
