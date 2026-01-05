@@ -6,7 +6,7 @@ gestion-de-bibliotheque
 
 ## 🔗 Liens Importants
 
-- **APPLICATION DÉPLOYÉE (Live Demo) :** [CLIQUEZ ICI POUR VOIR LE SITE](https://)
+- **APPLICATION DÉPLOYÉE (Live Demo) :https://ayafarouki.github.io/projet-de-gestion-de-bibliotheque/
 - **Repository GitHub :https://github.com/ayafarouki/projet-de-gestion-de-bibliotheque
 
 ---
