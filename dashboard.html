@@ -1,136 +1,163 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
  <meta charset="UTF-8">
- <title>Dashboard - Gestion de Bibliotheque</title>
+  <title>Dashboard - Gestion de Bibliothèque</title>
  <link rel="stylesheet" href="dashboard.css">
- <script src="dashboard.js"></script>
 </head>
 <body>
- <div class="navbar">
-   <div class="logo"> Gestion Bibliotheque</div>
-   <div class="menu">
-     <a href="#" onclick="afficherPage('accueil')">Accueil</a>
-     <a href="#" onclick="afficherPage('livres')">Livres</a>
-     <a href="#" onclick="afficherPage('auteurs')">Auteurs</a>
-     <a href="#" onclick="afficherPage('adherents')">Adherents</a>
-     <a href="#" onclick="afficherPage('emprunts')">Emprunts</a>
-     <a href="index.html">Déconnexion</a>
-   </div>
- </div>
+  <header class="navbar">
+    <div class="nav-left">
+      <span class="logo">MyLibrary</span>
+    </div>
 
- <div class="content">
-  
-  
-   <div id="accueil" class="page active">
-     <h1> Tableau de Bord</h1>
-    
-     <div class="stats-grid">
-       <div class="stat-card">
-         <div class="stat-icon">📘</div>
-         <div class="stat-number" id="total-livres">0</div>
-         <div class="stat-label">Livres</div>
-       </div>
-      
-       <div class="stat-card">
-         <div class="stat-icon">✍️</div>
-         <div class="stat-number" id="total-auteurs">0</div>
-         <div class="stat-label">Auteurs</div>
-       </div>
-      
-       <div class="stat-card">
-         <div class="stat-icon"></div>
-         <div class="stat-number" id="total-adherents">0</div>
-         <div class="stat-label">Adherents</div>
-       </div>
-      
-       <div class="stat-card">
-         <div class="stat-icon"></div>
-         <div class="stat-number" id="total-emprunts">0</div>
-         <div class="stat-label">Emprunts en cours</div>
-       </div>
-     </div>
+    <div class="nav-right">
+      <select id="lang">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+      </select>
 
+      <a href="login.html" class="logout-btn">Déconnexion</a>
+    </div>
+  </header>
 
-   <!-- PAGE LIVRES -->
-   <div id="livres" class="page">
-     <h1> Liste des Livres</h1>
-     <section>
-       <table>
-         <thead>
-           <tr>
-             <th>ID</th>
-             <th>Titre</th>
-             <th>Auteur</th>
-             <th>Année</th>
-           </tr>
-         </thead>
-         <tbody id="table-livres"></tbody>
-       </table>
-     </section>
-   </div>
+  <div class="layout">
+    <!-----sidebar---->
+    <aside class="sidebar">
+      <nav class="menu">
+        <a href="#" data-page="accueil" class="active">Accueil</a>
+        <a href="#" data-page="livres">Livres</a>
+        <a href="#" data-page="auteurs">Auteurs</a>
+        <a href="#" data-page="adherents">Adhérents</a>
+        <a href="#" data-page="emprunts">Emprunts</a>
+        <a href="#" data-page="retours">Retours</a>
+      </nav>
+    </aside>
 
+    <!-- Contenu principal -->
+    <main class="content">
 
-   <!-- PAGE AUTEURS -->
-   <div id="auteurs" class="page">
-     <h1>Liste des Auteurs</h1>
-     <section>
-       <table>
-         <thead>
-           <tr>
-             <th>ID</th>
-             <th>Nom</th>
-             <th>Prénom</th>
-             <th>Nombre de livres</th>
-           </tr>
-         </thead>
-         <tbody id="table-auteurs"></tbody>
-       </table>
-     </section>
-   </div>
+      <!-- ACCUEIL / DASHBOARD -->
+      <div id="accueil" class="page active">
+        <h1>Dashboard</h1>
 
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📘</div>
+            <div class="stat-number" id="total-livres">0</div>
+            <div class="stat-label">Livres</div>
+          </div>
 
-   <!-- PAGE ADHERENTS -->
-   <div id="adherents" class="page">
-     <h1>Liste des Adherents</h1>
-     <section>
-       <table>
-         <thead>
-           <tr>
-             <th>ID</th>
-             <th>Nom</th>
-             <th>Email</th>
-             <th>Télephone</th>
-           </tr>
-         </thead>
-         <tbody id="table-adherents"></tbody>
-       </table>
-     </section>
-   </div>
+          <div class="stat-card">
+            <div class="stat-icon">✍️</div>
+            <div class="stat-number" id="total-auteurs">0</div>
+            <div class="stat-label">Auteurs</div>
+          </div>
 
+          <div class="stat-card">
+            <div class="stat-icon">👤</div>
+            <div class="stat-number" id="total-adherents">0</div>
+            <div class="stat-label">Adhérents</div>
+          </div>
 
-   <!-- PAGE EMPRUNTS -->
-   <div id="emprunts" class="page">
-     <h1>Liste des Emprunts</h1>
-     <section>
-       <table>
-         <thead>
-           <tr>
-             <th>ID</th>
-             <th>Livre</th>
-             <th>Adherent</th>
-             <th>Date d'emprunt</th>
-             <th>Statut</th>
-           </tr>
-         </thead>
-         <tbody id="table-emprunts"></tbody>
-       </table>
-     </section>
-   </div>
+          <div class="stat-card">
+            <div class="stat-icon">📄</div>
+            <div class="stat-number" id="total-emprunts">0</div>
+            <div class="stat-label">Emprunts en cours</div>
+          </div>
+        </div>
+      </div>
 
+      <!-- PAGE LIVRES -->
+      <div id="livres" class="page">
+        <h1>Liste des Livres</h1>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Titre</th>
+              <th>Auteur</th>
+              <th>Année</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="table-livres"></tbody>
+        </table>
+      </div>
 
- </div>
+      <!-- PAGE AUTEURS -->
+      <div id="auteurs" class="page">
+        <h1>Liste des Auteurs</h1>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nom</th>
+              <th>Prénom</th>
+              <th>Nombre de livres</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="table-auteurs"></tbody>
+        </table>
+      </div>
+
+      <!-- PAGE ADHERENTS -->
+      <div id="adherents" class="page">
+        <h1>Liste des Adhérents</h1>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nom</th>
+              <th>Email</th>
+              <th>Téléphone</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="table-adherents"></tbody>
+        </table>
+      </div>
+
+      <!-- PAGE EMPRUNTS -->
+      <div id="emprunts" class="page">
+        <h1>Liste des Emprunts</h1>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Livre</th>
+              <th>Adhérent</th>
+              <th>Date d'emprunt</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="table-emprunts"></tbody>
+        </table>
+      </div>
+
+      <!-- PAGE RETOURS -->
+      <div id="retours" class="page">
+        <h1>Liste des Retours</h1>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Livre</th>
+              <th>Adhérent</th>
+              <th>Date de retour</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="table-retours"></tbody>
+        </table>
+      </div>
+
+    </main>
   </div>
+
+  <script src="dashboard.js"></script>
 </body>
 </html>
-   

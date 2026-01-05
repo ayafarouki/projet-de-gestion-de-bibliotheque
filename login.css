@@ -1,52 +1,93 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+/* Body */
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #030303;
-  }
+  background: #f4f6f9;
+  min-height: 100vh;
+}
 
-  /* Barre en haut */
-  .navbar {
-    background-color: #ee192be8;
-    color: white;
-    padding: 15px 20px;
-    font-size: 20px;
-    font-weight: bold;
-  }
+/* Navbar */
+.navbar {
+  background: #1f2937;
+  color: white;
+  padding: 18px 30px;
+  font-size: 20px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
 
-  /* Conteneur login */
-  .login-container {
-    width: 300px;
-    margin: 100px auto;
-    background-color: white;
-    padding: 20px;
-    border-radius: 5px;
-  }
+/* Login container */
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  margin: 80px auto;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
 
-  .login-container h2 {
-    text-align: center;
-    margin-bottom: 30px;
-  }
+/* Title */
+.login-container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #1f2937;
+}
 
-  .login-container label {
-    display: block;
-    margin-bottom: 5px;
-  }
+/* Form */
+#login-form {
+  display: flex;
+  flex-direction: column;
+}
 
-  .login-container input {
-    width: 100%;
-    padding: 3px;
-    margin-bottom: 20px;
-  }
+/* Labels */
+#login-form label {
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #374151;
+}
 
-  .login-container button {
-    width: 100%;
-    padding: 10px;
-    background-color: #e41325;
-    color: white;
-    border: none;
-    cursor: pointer;
-  }
+/* Inputs */
+#login-form input {
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 15px;
+  transition: border 0.3s, box-shadow 0.3s;
+}
 
-  .login-container button:hover {
-    background-color: #f00e46;
-  }
+#login-form input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+/* Button */
+#login-form button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+#login-form button:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+#login-form button:active {
+  transform: translateY(0);
+}
+
